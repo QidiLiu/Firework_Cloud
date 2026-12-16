@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 # the project
 set(LIB_NAME FireworkCloud)
-project(${LIB_NAME} VERSION 0.1.0 LANGUAGES CXX)
+project(${LIB_NAME} VERSION 0.1.1 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
