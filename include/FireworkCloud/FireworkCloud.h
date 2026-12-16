@@ -1,22 +1,34 @@
 #pragma once
 
+#include <FireworkCloud/Mesh.h>
+
 #include <array>
-#include <vector>
+#include <cstddef>
 #include <fstream>
 #include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
 namespace fc {
 
 class FileLoader {
 public:
     
-    using Vertex = std::array<double, 3>;
-    using Triangle = std::array<int, 3>;
+    using Vertex = fc::Vertex;
+    using Triangle = fc::Triangle;
 
     FileLoader() = default;
 
     explicit FileLoader(const std::string& init_path) {
         if (!load(init_path)) { throw std::runtime_error(error_); }
+    }
+
+    Mesh mesh() const {
+        Mesh result;
+        result.vertices = vertices_;
+        result.triangles = triangles_;
+        return result;
     }
 
     bool load(const std::string& in_path);
@@ -37,4 +49,3 @@ private:
 };
 
 } // namespace fc
-

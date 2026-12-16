@@ -14,11 +14,15 @@ target_include_directories(${LIB_NAME} PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 target_include_directories(${LIB_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/internal")
-target_compile_features(${LIB_NAME} PUBLIC cxx_std_11)
+target_compile_features(${LIB_NAME} PRIVATE cxx_std_20)
 set_target_properties(${LIB_NAME} PROPERTIES
     EXPORT_NAME ${LIB_NAME}
     VERSION ${PROJECT_VERSION}
     SOVERSION ${PROJECT_VERSION_MAJOR})
+
+# the dependency
+find_package(CoACD CONFIG REQUIRED HINTS "$ENV{HOME}/Lib/CoACD")
+target_link_libraries(${LIB_NAME} PRIVATE CoACD::_coacd)
 
 # install and export
 if(PROJECT_IS_TOP_LEVEL)

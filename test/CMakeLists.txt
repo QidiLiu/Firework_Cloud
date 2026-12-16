@@ -12,7 +12,9 @@ if(NOT GTest_FOUND)
 endif()
 
 # the test project
-add_executable(UnitTest "${CMAKE_CURRENT_SOURCE_DIR}/src/test.cc")
+add_executable(UnitTest
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/test.cc"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/test_shape_decomposer.cc")
 target_link_libraries(UnitTest PRIVATE FireworkCloud::FireworkCloud GTest::gtest_main)
 target_compile_definitions(UnitTest PRIVATE FC_TEST_ASSET_DIR="${PROJECT_SOURCE_DIR}/asset/test")
 
