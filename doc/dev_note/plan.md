@@ -7,7 +7,7 @@
 
 ### v0.1.1
 
-- [ ] process point cloud with CoACD (C++ toolkit)
+- [x] process point cloud with CoACD (C++ toolkit)
 
 ### v0.1.2
 

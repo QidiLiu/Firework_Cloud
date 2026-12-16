@@ -1,4 +1,7 @@
 @PACKAGE_INIT@
 
+include(CMakeFindDependencyMacro)
+find_dependency(CoACD CONFIG)
+
 include("${CMAKE_CURRENT_LIST_DIR}/FireworkCloudTargets.cmake")
 check_required_components(FireworkCloud)
